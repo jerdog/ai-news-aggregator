@@ -38,6 +38,14 @@ export async function findStoryByUrl(db, url) {
   return row;
 }
 
+export async function getStoryById(db, id) {
+  const row = await db
+    .prepare('SELECT * FROM stories WHERE id = ? LIMIT 1')
+    .bind(id)
+    .first();
+  return row;
+}
+
 export async function listStories(db, opts = {}) {
   const limit = Math.min(opts.limit ?? 50, 500);
   const offset = opts.offset ?? 0;

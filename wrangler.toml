@@ -4,6 +4,7 @@
 name = "ai-news-aggregator"
 main = "src/index.js"
 compatibility_date = "2026-03-01"
+compatibility_flags = ["nodejs_compat"]
 
 # D1: run `npm run db:create` once, then paste database_id here
 [[d1_databases]]
@@ -14,6 +15,15 @@ database_id = "9bab402a-84c2-4b88-b106-a3fd17764f54"
 # Workers AI for summary generation (Gemma 3 12B)
 [ai]
 binding = "AI"
+
+# MCP server Durable Object (from agents package — McpAgent needs per-session state)
+[[durable_objects.bindings]]
+name = "MCP_OBJECT"
+class_name = "AiNewsMCP"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AiNewsMCP"]
 
 # Static assets (public/index.html)
 [assets]

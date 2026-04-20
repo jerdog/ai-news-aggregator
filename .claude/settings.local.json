@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Read(//private/tmp/claude-501/**)",
+      "WebFetch(domain:developers.cloudflare.com)",
+      "Bash(npm ls *)",
+      "Bash(npx wrangler *)",
+      "Bash(curl -s -X POST http://localhost:8787/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1\"}}}')",
+      "Bash(curl -s -D /tmp/mcp-headers.txt -X POST http://localhost:8787/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1\"}}}' -o /tmp/mcp-init.txt)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -X POST http://localhost:8787/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'mcp-session-id: dda091da611b48fb738d3c38beaaf99bc3b917a222fa74e62f45dc56a376af96' -d '{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"search_articles\",\"arguments\":{\"topic\":\"ai_native_development\",\"limit\":2}}}')",
+      "Bash(npm run *)"
+    ]
+  }
+}

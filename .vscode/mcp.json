@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"ai-news-aggregator": {
+			"url": "https://ai-news.bluedog.dev/mcp",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}

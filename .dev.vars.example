@@ -10,3 +10,5 @@ CLOUDFLARE_API_TOKEN=your_cloudflare_api_token
 
 # Optional: secret for manual ingestion trigger (GET /ingest?key=...). Use a random string.
 # INGEST_SECRET=your_random_secret_here
+
+MCP_SECRET=your_random_secret_here

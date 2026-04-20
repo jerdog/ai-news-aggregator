@@ -8,10 +8,25 @@ import { handleGetStories } from './api/stories.js';
 import { handleGetSummaries } from './api/summaries.js';
 import { runIngestion } from './ingestion/index.js';
 import { ensureAllSummaries } from './summaries/generate.js';
+import { AiNewsMCP } from './mcp/agent.js';
+
+export { AiNewsMCP };
 
 export default {
-  async fetch(request, env, _ctx) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if (url.pathname === '/mcp' || url.pathname.startsWith('/mcp/')) {
+      const authHeader = request.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
+      ctx.props = { authenticated: Boolean(env.MCP_SECRET && authHeader === env.MCP_SECRET) };
+      return AiNewsMCP.serve('/mcp').fetch(request, env, ctx);
+    }
+
+    if (url.pathname === '/sse' || url.pathname.startsWith('/sse/')) {
+      const authHeader = request.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
+      ctx.props = { authenticated: Boolean(env.MCP_SECRET && authHeader === env.MCP_SECRET) };
+      return AiNewsMCP.serveSSE('/sse').fetch(request, env, ctx);
+    }
 
     if (url.pathname === '/api/stories' && request.method === 'GET') {
       return handleGetStories(request, env);
